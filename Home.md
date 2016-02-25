@@ -10,8 +10,6 @@ It's all being done automatically!
 Besides CURL there are NO special DEPENDENCIES.
 A normal installation of PHP4 should do it!
 
-Click this or the link above to download.
-
 Short example of a SimpleXMLRPC communication:
 
 
