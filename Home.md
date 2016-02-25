@@ -1,4 +1,5 @@
-# SimpleXMLRPC for PHP4 (but also works with PHP5)
+# SimpleXMLRPC for PHP4
+## (but also works with PHP5)
 
 SimpleXMLRPC differs from other XMLRPC PHP implementations because of
 the automatic conversion of a PHP array to an XMLRPC message and VISA VERSA.
