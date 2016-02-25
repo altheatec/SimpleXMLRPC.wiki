@@ -10,9 +10,11 @@ It's all being done automatically!
 Every class can be 'converted' into an XMLRPC class. 
 Just add some extra members and functions to the class and the class is recognised by the XMLRPC server.
 
-Validator1 (from the testServer script) is the base class that shows the members and functions that you have to add to a class:
+Validator1 (from the testServer script) is the interface class (PHP4 did not have interface classes at the time) that shows the members and functions that you have to add to a class.
 
-    class Validator1 {
+So an inheritance/extend from this class should do the trick.
+
+    class SimpleXMLRPCInterface {
 
         public $simpleXMLRPCMethodName;
         public $simpleXMLRPCMethodArguments;
@@ -24,7 +26,7 @@ Validator1 (from the testServer script) is the base class that shows the members
         //! Constructor
         // PRE  : 
         // POST : Class members are initialized
-        function Validator1 () {
+        function SimpleXMLRPCInterface () {
             # Setting the name of the method
             $this->simpleXMLRPCMethodName          = ' ';
             $this->simpleXMLRPCMethodArguments     = ' ';
