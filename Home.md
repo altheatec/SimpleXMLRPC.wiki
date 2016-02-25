@@ -1,6 +1,5 @@
-SimpleXMLRPC for PHP4
+# SimpleXMLRPC for PHP4 (but also works with PHP5)
 
-Download here: SimpleXMLRPC
 SimpleXMLRPC differs from other XMLRPC PHP implementations because of
 the automatic conversion of a PHP array to an XMLRPC message and VISA VERSA.
 So no difficult things with XMLRPC types.
@@ -15,37 +14,38 @@ Click this or the link above to download.
 Short example of a SimpleXMLRPC communication:
 
 
-<?php
-require_once ('simpleXMLRPCClient.class.php');
+    <?php
+    require_once ('simpleXMLRPCClient.class.php');
 
-$server_path     = '/simplexmlrpc/index.php';
-$server_hostname = 'localhost';
-$sendHTTPS       = 0;
-$serverPort      = NULL;
+    $server_path     = '/simplexmlrpc/index.php';
+    $server_hostname = 'localhost';
+    $sendHTTPS       = 0;
+    $serverPort      = NULL;
 
 
-$xmlrpc = new SimpleXMLRPCClient ();
-$xmlrpc->debug = 0;
-$xmlrpc->SetXMLRPCServer ($server_hostname, $server_path, $serverPort, $sendHTTPS);
+    $xmlrpc = new SimpleXMLRPCClient ();
+    $xmlrpc->debug = 0;
+    $xmlrpc->SetXMLRPCServer ($server_hostname, $server_path, $serverPort, $sendHTTPS);
 
-# Array that we want to send
-$arrayOfStructs = Array ( Array ('curly' => 3),
-                          Array ('curly' => 2)
-                        );
+    # Array that we want to send
+    $arrayOfStructs = Array ( Array ('curly' => 3),
+                              Array ('curly' => 2)
+                            );
 
-# Create the XMLRPC message with the methodName
-$xmlrpc->CreateXMLRPCMessage ('validator1.arrayOfStructsTest');
+    # Create the XMLRPC message with the methodName
+    $xmlrpc->CreateXMLRPCMessage ('validator1.arrayOfStructsTest');
 
-# Now we simply add the array we want to send with the message
-$xmlrpc->AddArray ($arrayOfStructs);
+    # Now we simply add the array we want to send with the message
+    $xmlrpc->AddArray ($arrayOfStructs);
 
-# And now we send it and we get back an array
-$array = $xmlrpc->SendXMLRPC ();
+    # And now we send it and we get back an array
+    $array = $xmlrpc->SendXMLRPC ();
 
-# print out the returned array
-print_r ($array);
+    # print out the returned array
+    print_r ($array);
 
-?>
+    ?>
+
 SimpleXMLRPC checks what kind of array is added with the AddArray function.
 Because an array is actually a map in PHP all arrays are associative.
 To make a distinction between a normally called 'normal' array and an
