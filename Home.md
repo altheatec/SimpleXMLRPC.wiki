@@ -7,6 +7,53 @@ So no difficult things with XMLRPC types.
 
 It's all being done automatically!
 
+Every class can be 'converted' into an XMLRPC class. 
+Just add some extra members and functions to the class and the class is recognised by the XMLRPC server.
+
+Validator1 (from the testServer script) is the base class that shows the members and functions that you have to add to a class:
+
+    class Validator1 {
+
+        public $simpleXMLRPCMethodName;
+        public $simpleXMLRPCMethodArguments;
+        public $simpleXMLRPCMethodDocumentation;
+
+
+
+        ////
+        //! Constructor
+        // PRE  : 
+        // POST : Class members are initialized
+        function Validator1 () {
+            # Setting the name of the method
+            $this->simpleXMLRPCMethodName          = ' ';
+            $this->simpleXMLRPCMethodArguments     = ' ';
+            $this->simpleXMLRPCMethodDocumentation = ' ';
+        }
+
+
+
+
+
+        ////
+        //! SimpleXMLRPCServerReceive is a function used to receive data from an XMLRPC request
+        // PRE  : 
+        // POST : 
+        function SimpleXMLRPCServerReceive ($receivedDataArray) {
+        }
+
+
+
+
+
+        ////
+        //! SimpleXMLRPCServerResponse is a function that returns a XMLRPC repsonse
+        // PRE  : 
+        // POST : XMLRPC response
+        function SimpleXMLRPCServerResponse () {
+        }
+    }
+
 Besides CURL there are NO special DEPENDENCIES.
 A normal installation of PHP4 should do it!
 
